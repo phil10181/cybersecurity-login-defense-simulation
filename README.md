@@ -4,7 +4,7 @@ This project simulates a login defense environment where an agent learns how to 
 
 ## Project Structure
 
-- `environment.py`: Defines the login defense environment.
+- `environment.py`: Defines the login defense environment. (based off mygame.py, has additional functions for generating fake logins and calculating reward)
 - `agent.py`: Defines the Q-learning agent.
 - `train.py`: Trains the agent.
 - `evaluate.py`: Evaluates the trained agent or compares it to a rule-based policy.
