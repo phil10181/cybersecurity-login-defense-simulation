@@ -3,6 +3,9 @@ from collections import defaultdict
 #defaultdict lets us create Q-table entries automatically
 #when the agent sees a new state for the first time.
 
+#init is based off taxi.py 
+#similar logic to ql.py's choose action, and update part
+
 #Q learning agent learns which actions are best for each state.
 #environment has a small discrete state space so no need for DQL
 class QLearningAgent:
@@ -14,28 +17,23 @@ class QLearningAgent:
         epsilon=0.1,
     ):
         #List of possible actions.
-        #0 = allow login
-        #1 = require MFA
-        #2 = lock account
-        #3 = block IP
+        #0 =allow login
+        #1= require MFA
+        #2=lock account
+        #3=block IP
         self.actions = actions
         #usual alpha and gamma equations for ql
-        self.learning_rate = learning_rate
-        self.discount_factor = discount_factor
+        self.learning_rate=learning_rate
+        self.discount_factor=discount_factor
         self.epsilon = epsilon
         
-        # The Q-table stores the agent's learned values.
+        #the Q-table stores the agent's learned values.
         #
-        # Each state maps to a list of Q-values, one for each action.
-        # Example:
-        #   state = (2, 2, 1)
-        #   q_table[state] = [1.2, 3.5, 6.1, 9.8]
-        #
-        # Those four numbers represent the estimated value of:
-        #   allow, MFA, lock, block
-        #
-        # defaultdict creates [0.0, 0.0, 0.0, 0.0]
-        # automatically for states the agent has not seen before.
+        #each state maps to a list of Q-values, one for each action.
+        #ex:
+        #state=(2, 2, 1)  > q_table[state] = [1.2, 3.5, 6.1, 9.8]
+        # Those four numbers represent the estimated value of:  allow, MFA, lock, block
+        #defaultdict creates [0.0, 0.0, 0.0, 0.0]  automatically for states the agent has not seen before.
         self.q_table = defaultdict(lambda: [0.0 for _ in range(len(actions))])
 
     #chooses the agent's action using epsilon-greedy exploration
