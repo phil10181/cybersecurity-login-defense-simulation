@@ -2,16 +2,19 @@
 
 This project simulates a login defense environment where an agent learns how to respond to different, randomized login attempts. The goal is to model basic cybersecurity decision-making using reinforcement learning.
 
-## Project Structure
+## Project Files
 
-- `environment.py`: Defines the login defense environment. (based off mygame.py, has additional functions for generating fake logins and calculating reward)
-- `agent.py`: Defines the Q-learning agent.
-- `train.py`: Trains the agent.
-- `evaluate.py`: Evaluates the trained agent or compares it to a rule-based policy.
-- `results/`: Stores output graphs or training results.
-- `docs/`: Stores project notes and explanations.
+-environment.py: Defines the login defense environment. (based off mygame.py, has additional functions for generating fake logins and calculating reward) 
+-agent.py: Defines the Q-learning agent. (init, choose action, update, get best action)
+-train.py: Trains the agent. (make, set, step algorithm [similar to PS_1])
+-evaluate.py: Evaluates the trained agent or compares it to a rule-based policy. (Start environment, let trained agent choose actions, track total reward, see how well it performs)
 
-## How to Run
-pip install -r requirements.txt
+-results/: Stores output graphs and results of training.
+-docs/: Stores project notes and explanations.
+
+## Steps to Run
+pip install -r requirements.txt (to start)
+ 
 python train.py
+
 python evaluate.py
