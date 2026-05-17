@@ -5,19 +5,19 @@ from environment import LoginDefenseEnv
 #Import the Q-learning agent that learns from rewards.
 from agent import QLearningAgent
 
-#similar logic to ql.py in PS_1
+#similar logic to ql.py's train function in PS_1
 
 def train(show_plot=True, print_results=True): #train the agent
     env = LoginDefenseEnv(max_steps=50) #make login attempt, 50 login attempts
     
     #Get the possible actions from the environment: 4 bc there are 4 actions
-    #0=allow login
-    #1=require MFA
-    #2=lock account
-    #3=block IP
-    actions=list(range(env.action_space.n))
-    agent=QLearningAgent(actions=actions)#create the Q-learning agent and give it the action list.
-    episodes =500
+    #   0 = allow login
+    #   1 = require MFA
+    #   2 = lock account
+    #   3 = block IP
+    actions = list(range(env.action_space.n))
+    agent = QLearningAgent(actions=actions)#create the Q-learning agent and give it the action list.
+    episodes = 500
     rewards_per_episode = []  #stores the total reward earned in each episode.
 
     #main training loop.
@@ -40,6 +40,7 @@ def train(show_plot=True, print_results=True): #train the agent
                 f"Episode {episode + 1}: "
                 f"Total Reward = {total_reward}, "
             )
+
     #---------after training: -----
     #plot the rewards if show_plot is True after training 
     if show_plot:
@@ -64,19 +65,19 @@ def plot_rewards(rewards):
 #prints the learned policy the agent should chose after training.
 def print_policy(agent):
     actionNames = {
-        0: "Allow Login",
-        1: "Require MFA",
-        2: "Lock Account",
+        0: "allow login",
+        1: "use mfa",
+        2: "lock account",
         3: "Block IP"
     }
-    #print the heading.
+
+    #Print the heading.
     print("\nLearned Policy:")
-    print("----------------")
 
     #go through each state the agent has seen in the Q-table.
     for state, q_values in sorted(agent.q_table.items()):
         best_action = q_values.index(max(q_values))  #action w the highest Q-value for this state.
-        print(f"State {state} : {actionNames[best_action]}")
+        print(f"state {state}: {actionNames[best_action]}")
         
 if __name__ == "__main__":
     train()
