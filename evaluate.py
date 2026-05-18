@@ -1,4 +1,6 @@
+import os  # lets us create/check the results folder
 import matplotlib.pyplot as plt #we want to make a bar chart comparing the strategies.
+
 from environment import LoginDefenseEnv #import custom Gymnasium login-defense environment.
 #train a Q-learning agent and then evaluate it here.
 from train import train
@@ -90,17 +92,46 @@ def evaluate_policy(policy_function, episodes=100, max_steps=50):
     return average_reward, action_counts
 
 def plot_comparison(results): #creating a bar chart
-    strategy_names = list(results.keys()) #list of strategy names
-    average_rewards = [  #average reward for each strategy.
+    # Create the results folder if it does not already exist.
+    # This is where the evaluation graph will be saved.
+    os.makedirs("results", exist_ok=True)
+
+    # Get the names of the strategies, like Always Allow, Always Block,
+    # Rule-Based, and Q-Learning.
+    strategy_names = list(results.keys())
+
+    # Get the average reward for each strategy.
+    # These values become the heights of the bars in the chart.
+    average_rewards = [
         results[name]["average_reward"] for name in strategy_names
     ]
-    plt.bar(strategy_names, average_rewards) #make the bar chart.
-    plt.xlabel("strategy")
-    plt.ylabel("average reward")
-    plt.title("average reward by defense strategy")
-    plt.xticks(rotation=20) #rotate labels for easier reading
-    plt.tight_layout()     # Adjust layout so labels do not get cut off.
+
+    # Start a new graph so this chart does not overlap with any previous graph.
+    plt.figure()
+
+    # Make a bar chart comparing the average rewards.
+    plt.bar(strategy_names, average_rewards)
+
+    # Add labels and a title so the graph is easy to understand.
+    plt.xlabel("Strategy")
+    plt.ylabel("Average Reward")
+    plt.title("Average Reward by Defense Strategy")
+
+    # Rotate the x-axis labels so the strategy names are easier to read.
+    plt.xticks(rotation=20)
+
+    # Adjust the spacing so labels do not get cut off.
+    plt.tight_layout()
+
+    # Save the graph as a PNG file inside the results folder.
+    plt.savefig("results/evaluation_comparison.png")
+
+    # Show the graph on the screen when the program runs.
     plt.show()
+
+    # Close the graph after showing/saving it.
+    # This helps avoid issues if more graphs are made later.
+    plt.close()
 
 
 #print action counts
